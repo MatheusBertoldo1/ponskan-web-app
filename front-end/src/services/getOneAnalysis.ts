@@ -37,25 +37,25 @@ interface AnalysisClassification {
   deletedAt: string | null
 }
 
-interface AnalysisReportData {
+export interface AnalysisReportData {
   analysis: Analysis
   images: AnalysisImage[]
   classification: AnalysisClassification[]
 }
 
-export interface Success {
+export interface AnalysisSuccess {
   success: true
   message: string
   data: AnalysisReportData
 }
 
-interface Error {
+export interface AnalysisError {
     success: false
     message: string
     data: {}
 }
 
-export const getOneAnalysis = async (idAnalyse : string) : Promise<Success | Error> => {
+export const getOneAnalysis = async (idAnalyse : string) : Promise<AnalysisSuccess | AnalysisError> => {
     if (!idAnalyse) return {  // Retorno ao ter problema com idAnalyse
         success: false,
         message: "Id da análise não encontrado",
@@ -63,7 +63,7 @@ export const getOneAnalysis = async (idAnalyse : string) : Promise<Success | Err
     }
 
     try {
-      const response = await api.get<Success>(`/analysis/${idAnalyse}`) // Get na API
+      const response = await api.get<AnalysisSuccess>(`/analysis/${idAnalyse}`) // Get na API
       const res = response.data // Encurtador
 
       return {
